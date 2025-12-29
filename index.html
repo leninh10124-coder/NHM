@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm Cơ sở CN NHM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header {
+            background: linear-gradient(90deg, #2c3e50, #4a6fa5);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .quiz-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .info-item i {
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+
+        .controls-panel {
+            padding: 20px;
+            background: #e8f4fc;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #c3d7ea;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-toggle {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-toggle.active {
+            background: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-toggle.shuffle {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-toggle.shuffle.active {
+            background: #e0a800;
+        }
+
+        .btn-retry {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-retry.active {
+            background: #6c757d;
+            box-shadow: 0 0 0 3px rgba(108, 117, 125, 0.3);
+        }
+
+        .btn-nav {
+            background: #3498db;
+            color: white;
+            flex: 1;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .btn-nav:disabled {
+            background: #a0c4ff;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .question-container {
+            padding: 30px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .question-number {
+            font-size: 1.4rem;
+            color: #4a6fa5;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .retry-mode-badge {
+            background: #dc3545;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: #f0f7ff;
+            border-color: #a0c4ff;
+            transform: translateX(10px);
+        }
+
+        .option.selected {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+            color: #155724;
+            animation: correctPulse 0.6s ease;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-color: #dc3545;
+            color: #721c24;
+            animation: incorrectShake 0.6s ease;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .option-label {
+            min-width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9ecef;
+            border-radius: 50%;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .option.correct .option-label {
+            background: #28a745;
+            color: white;
+            box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+        }
+
+        .option.incorrect .option-label {
+            background: #dc3545;
+            color: white;
+            box-shadow: 0 0 15px rgba(220, 53, 69, 0.5);
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+
+        .status-icon {
+            font-size: 1.3rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option.correct .status-icon {
+            opacity: 1;
+            color: #28a745;
+        }
+
+        .option.incorrect .status-icon {
+            opacity: 1;
+            color: #dc3545;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            border-radius: 8px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            padding: 0 30px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .navigation {
+            padding: 20px 30px;
+            display: flex;
+            gap: 15px;
+            background: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .result-container {
+            padding: 40px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-header {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #4a6fa5;
+            margin: 30px 0;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .score-text {
+            font-size: 1.5rem;
+            color: #6c757d;
+            margin-bottom: 40px;
+        }
+
+        .result-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+            border-top: 1px solid #dee2e6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .quiz-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls-panel {
+                justify-content: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+            
+            .score {
+                font-size: 3rem;
+            }
+        }
+
+        /* Hiệu ứng loading */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <i class="fas fa-brain"></i>
+                ngân hàng máy
+            </h1>
+            <p class="subtitle">69 câu hỏi ôn tập - Kiểm tra kiến thức</p>
+        </header>
+
+        <div class="quiz-info">
+            <div class="info-item">
+                <i class="fas fa-question-circle"></i>
+                <div>
+                    <div>Câu hiện tại</div>
+                    <div id="current-question">1/150</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <div>Đã trả lời</div>
+                    <div id="answered-count">0/150</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-star"></i>
+                <div>
+                    <div>Điểm số</div>
+                    <div id="score">0</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-chart-line"></i>
+                <div>
+                    <div>Tiến độ</div>
+                    <div id="progress-percent">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-panel">
+            <button id="auto-next-btn" class="btn btn-toggle active">
+                <i class="fas fa-bolt"></i>
+                <span>Tự chuyển câu (BẬT)</span>
+            </button>
+            <button id="shuffle-questions-btn" class="btn btn-toggle shuffle">
+                <i class="fas fa-random"></i>
+                <span>Đảo câu hỏi</span>
+            </button>
+            <button id="shuffle-options-btn" class="btn btn-toggle">
+                <i class="fas fa-list-ol"></i>
+                <span>Đảo đáp án</span>
+            </button>
+            <button id="retry-wrong-btn" class="btn btn-retry">
+                <i class="fas fa-redo-alt"></i>
+                <span>Làm lại câu sai</span>
+            </button>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span>Bắt đầu</span>
+                <span id="progress-text">0%</span>
+                <span>Hoàn thành</span>
+            </div>
+        </div>
+
+        <div id="quiz-content">
+            <!-- Nội dung câu hỏi sẽ được tải ở đây -->
+            <div class="loading">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button id="prev-btn" class="btn btn-nav" disabled>
+                <i class="fas fa-arrow-left"></i>
+                Câu trước
+            </button>
+            <button id="next-btn" class="btn btn-nav">
+                Câu sau
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <button id="result-btn" class="btn btn-nav" style="background: #ffc107; color: #212529; display: none;">
+                <i class="fas fa-chart-bar"></i>
+                Xem kết quả
+            </button>
+        </div>
+
+        <div id="result-container" class="result-container">
+            <h2 class="result-header">
+                <i class="fas fa-trophy"></i>
+                Kết Quả Bài Làm
+            </h2>
+            
+            <div class="score" id="final-score">0/150</div>
+            
+            <div class="score-text" id="score-text">Đang tính toán...</div>
+            
+            <div class="result-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-correct">0</div>
+                    <div class="stat-label">Câu đúng</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-wrong">0</div>
+                    <div class="stat-label">Câu sai</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-skipped">0</div>
+                    <div class="stat-label">Chưa làm</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-percentage">0%</div>
+                    <div class="stat-label">Tỷ lệ đúng</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; display: flex; gap: 15px; justify-content: center;">
+                <button id="restart-btn" class="btn" style="background: #28a745; color: white;">
+                    <i class="fas fa-redo"></i>
+                    Làm lại
+                </button>
+                <button id="review-btn" class="btn" style="background: #17a2b8; color: white;">
+                    <i class="fas fa-search"></i>
+                    Xem chi tiết
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 - Ngân Hàng Máy | Phát triển bởi Study Hub</p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">Nhấn F5 để làm lại từ đầu</p>
+        </footer>
+    </div>
+
+    <script>
+        const allQuestions = [
+    {
+        "id": 1,
+        "question": "Mục đích của mô hình lập trình 3 lớp (three layers) là để?",
+        "options": [
+            "Dễ quản lý các thành phần của hệ thống.",
+            "Không bị ảnh hưởng bởi các thay đổi.",
+            "Công việc không bị chồng chéo và ảnh hưởng lẫn nhau",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 2,
+        "question": "Lựa chọn nào ở dưới đây chỉ ra các thành phần trong mô hình 3 lớp - three layers?",
+        "options": [
+            "Presentation Layers, Business Logic Layer, Data Access Layer.",
+            "Model, View, Controller.",
+            "Client -- Server.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 3,
+        "question": "Lựa chọn nào ở dưới đây chỉ ra các thành phần trong mô hình MVC?",
+        "options": [
+            "Model, View, Controller.",
+            "Presentation Layers, Business Logic Layer, Data Access Layer.",
+            "Client -- Server.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 4,
+        "question": "Lựa chọn đáp án đúng trong các đáp án dưới đây cho chức năng của lớp Presentation Layers.",
+        "options": [
+            "Lớp này làm nhiệm vụ giao tiếp với người dùng cuối để thu thập dữ liệu và hiển thị kết quả/dữ liệu thông qua các thành phần trong giao diện người sử dụng.",
+            "Lớp này làm nhiệm vụ xử lý chính các dữ liệu trước khi được đưa lên hiển thị trên màn hình hoặc xử lý các dữ liệu trước khi chuyển xuống Data Access Layer để lưu dữ liệu xuống cơ sở dữ liệu. Đây là nơi để kiểm tra ràng buộc, các yêu cầu nghiệp vụ, tính toán, xử lý các yêu cầu và lựa chọn kết quả trả về cho Presentation Layers.",
+            "Lớp này thực hiện các nghiệp vụ liên quan đến lưu trữ và truy xuất dữ liệu của ứng dụng như đọc, lưu, cập nhật cơ sở dữ liệu.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 5,
+        "question": "Lựa chọn đáp án đúng trong các đáp án dưới đây cho chức năng của lớp Business Logic Layer.",
+        "options": [
+            "Lớp này làm nhiệm vụ giao tiếp với người dùng cuối để thu thập dữ liệu và hiển thị kết quả/dữ liệu thông qua các thành phần trong giao diện người sử dụng.",
+            "Lớp này làm nhiệm vụ xử lý chính các dữ liệu trước khi được đưa lên hiển thị trên màn hình hoặc xử lý các dữ liệu trước khi chuyển xuống Data Access Layer để lưu dữ liệu xuống cơ sở dữ liệu. Đây là nơi để kiểm tra ràng buộc, các yêu cầu nghiệp vụ, tính toán, xử lý các yêu cầu và lựa chọn kết quả trả về cho Presentation Layers.",
+            "Lớp này thực hiện các nghiệp vụ liên quan đến lưu trữ và truy xuất dữ liệu của ứng dụng như đọc, lưu, cập nhật cơ sở dữ liệu.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 6,
+        "question": "Lựa chọn đáp án đúng trong các đáp án dưới đây cho chức năng của lớp Data Access Layer.",
+        "options": [
+            "Lớp này làm nhiệm vụ giao tiếp với người dùng cuối để thu thập dữ liệu và hiển thị kết quả/dữ liệu thông qua các thành phần trong giao diện người sử dụng.",
+            "Lớp này làm nhiệm vụ xử lý chính các dữ liệu trước khi được đưa lên hiển thị trên màn hình hoặc xử lý các dữ liệu trước khi chuyển xuống Data Access Layer để lưu dữ liệu xuống cơ sở dữ liệu. Đây là nơi để kiểm tra ràng buộc, các yêu cầu nghiệp vụ, tính toán, xử lý các yêu cầu và lựa chọn kết quả trả về cho Presentation Layers.",
+            "Lớp này thực hiện các nghiệp vụ liên quan đến lưu trữ và truy xuất dữ liệu của ứng dụng như đọc, lưu, cập nhật cơ sở dữ liệu.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 7,
+        "question": "Điểm khác biệt giữa mô hình 3 lớp (three layer) và mô hình MVC?",
+        "options": [
+            "Mô hình MVC thành phần Model giữ chức năng của cả lớp Business và Data Access trong mô hình 3 lớp.",
+            "Mô hình MVC thành phần Model giữ chức năng của cả lớp Business và Presentation Layers trong mô hình 3 lớp.",
+            "Mô hình MVC thành phần Model giữ chức năng của cả lớp Data Access và Presentation Layers trong mô hình 3 lớp.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 8,
+        "question": "Trong thiết kế hệ thống các tổ chức tín dụng, nguyên tắc thiết kế mã khách hàng là?",
+        "options": [
+            "Duy nhất trên toàn hệ thống.",
+            "Mỗi chi nhánh một mã.",
+            "Mỗi vùng một mã.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 9,
+        "question": "Cho 2 bảng thông tin khách hàng và định danh khách hàng với các khóa chính như sau: TBCM_GENERAL (BRCD, CUSTSEQ), TBCM_CUSTID (BRCD, CUSTSEQ, IDTPCD), xác định kiểu quan hệ giữa 2 bảng này:",
+        "options": [
+            "Một -- một.",
+            "Một -- nhiều.",
+            "Không có quan hệ.",
+            "Cả 3 đáp án trên đều sai."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 10,
+        "question": "Quy trình từ khi tiếp nhận yêu cầu đề nghị vay vốn của khách hàng cho đến khi ngân hàng đồng ý phê duyệt khoản vay trải qua các bước nào dưới đây?",
+        "options": [
+            "Đơn xin vay => Chấm điểm khách hàng => Phê duyệt => Thẩm định.",
+            "Chấm điểm khách hàng => Đơn xin vay => Thẩm định => Phê duyệt.",
+            "Chấm điểm khách hàng => Thẩm định => Đơn xin vay => Phê duyệt.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 11,
+        "question": "Quy trình đăng ký tài sản bảo đảm / giao dịch bảo đảm trải qua các bước nào dưới đây?",
+        "options": [
+            "Đăng ký TSBĐ => Định giá => Thế chấp.",
+            "Định giá => Đăng ký TSBĐ => Thế chấp.",
+            "Thế chấp => Định giá => Đăng ký TSBĐ.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 12,
+        "question": "Quy trình giải chấp tài sản trải qua các bước nào dưới đây?",
+        "options": [
+            "Giải chấp TSBĐ => Giải chấp thế chấp.",
+            "Giải chấp thế chấp => Giải chấp TSBĐ.",
+            "Giải chấp TSBĐ.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 13,
+        "question": "Quy trình từ khi ngân hàng phê duyệt khoản vay của khách hàng cho đến khi khách hàng trả nợ trải qua các bước nào dưới đây?",
+        "options": [
+            "Giải ngân => Phê duyệt => Trả nợ.",
+            "Trả nợ => Giải ngân => Phê duyệt.",
+            "Phê duyệt => Giải ngân => Trả nợ.",
+            "Cả 3 đáp án trên."
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 14,
+        "question": "Tiền lãi tiền gửi không kỳ hạn được tính theo công thức",
+        "options": [
+            "Bình quân tháng",
+            "Số tiền gốc * lãi suất * kỳ hạn",
+            "Số tiền gốc * lãi suất / kỳ hạn",
+            "Số tiền gốc / lãi suất * kỳ hạn"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 15,
+        "question": "Tiền lãi tiền gửi có kỳ hạn được tính theo công thức",
+        "options": [
+            "Bình quân tháng",
+            "Số tiền gốc * lãi suất * kỳ hạn",
+            "Số tiền gốc * lãi suất / kỳ hạn",
+            "Số tiền gốc / lãi suất * kỳ hạn"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 16,
+        "question": "Các chức năng cần xây dựng cho tiền gửi có kỳ hạn",
+        "options": [
+            "Mở, đóng, gia hạn, hủy giao dịch",
+            "Mở, đóng, chi lãi cuối tháng",
+            "Gửi tiền, rút tiền, hủy giao dịch",
+            "Gồm cả đáp án 2 và đáp án 3"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 17,
+        "question": "Các chức năng cần xây dựng cho tiền gửi không kỳ hạn",
+        "options": [
+            "Mở, đóng, gia hạn, hủy giao dịch",
+            "Mở, đóng, chi lãi cuối tháng",
+            "Gửi tiền, rút tiền, hủy giao dịch",
+            "Gồm cả đáp án 2 và đáp án 3"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 18,
+        "question": "Chức năng gửi tiền được sử dụng cho",
+        "options": [
+            "Tiền gửi không kỳ hạn",
+            "Tiền gửi tiết kiệm gửi góp",
+            "Tiền gửi tiết kiệm thông thường",
+            "Gồm cả đáp án 1 và đáp án 2"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 19,
+        "question": "Chức năng rút tiền được sử dụng cho",
+        "options": [
+            "Tiền gửi không kỳ hạn",
+            "Tiền gửi tiết kiệm có kỳ hạn thông thường",
+            "Tiền gửi góp",
+            "Gồm đáp án 1 và đáp án 2"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 20,
+        "question": "Chức năng chi lãi định kỳ được xây dựng cho",
+        "options": [
+            "Tiền gửi có kỳ hạn",
+            "Tiền gửi không kỳ hạn",
+            "Tiền gửi góp có định kỳ",
+            "Các phương án trên đều sai"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 21,
+        "question": "Giá trị của lãi suất phụ thuộc vào hợp đồng kỳ hạn hoặc mức tiền gửi ta sử dụng",
+        "options": [
+            "Lãi suất cố định",
+            "Lãi suất cơ bản",
+            "Lãi suất theo các mức",
+            "Các đáp án trên đều sai"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 22,
+        "question": "Ngày 30/1/2016, khách hàng mở tài khoản tiết kiệm lĩnh lãi sau kỳ hạn thông thường với số tiền 10.000.000 vnđ. Nếu khách hàng mở kỳ hạn 1 tháng thì ngày đến hạn của sổ tiết kiệm sẽ là",
+        "options": [
+            "29/2/2016",
+            "1/3/2016",
+            "2/3/2016",
+            "28/2/2016"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 23,
+        "question": "Ngày 30/1/2016, khách hàng mở tài khoản tiết kiệm lĩnh lãi sau kỳ hạn thông thường với số tiền 10.000.000 vnđ. Nếu khách hàng mở kỳ hạn 30 ngày thì ngày đến hạn của sổ tiết kiệm sẽ là",
+        "options": [
+            "29/2/2016",
+            "1/3/2016",
+            "2/3/2016",
+            "28/2/2016"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 24,
+        "question": "Thẻ ATM phát hành dựa trên tài khoản",
+        "options": [
+            "Tài khoản có kỳ hạn",
+            "Tài khoản không kỳ hạn",
+            "Tài khoản gửi góp",
+            "Cả đáp án 1 và đáp án 2 đều đúng"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 25,
+        "question": "Thẻ Visa debit phát hành dựa trên tài khoản",
+        "options": [
+            "Tài khoản thanh toán",
+            "Tài khoản có kỳ hạn",
+            "Tài khoản gửi góp",
+            "Cả đáp án 1 và đáp án 2 đều đúng"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 26,
+        "question": "Lãi suất của tiền gửi thanh toán thường",
+        "options": [
+            "Cao hơn lãi suất tiền gửi tiết kiệm",
+            "Thấp hơn lãi suất tiền gửi tiết kiệm",
+            "Rất thấp không đáng kể",
+            "Cả đáp án 2 và đáp án 3 đều đúng"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 27,
+        "question": "Mục đích của tiền gửi tiết kiệm là",
+        "options": [
+            "Thanh toán",
+            "Hưởng tiền lãi cho thời gian gửi",
+            "Đảm bảo an toàn cho số tiền",
+            "Gồm cả đáp án 2 và đáp án 3"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 28,
+        "question": "Khi xây dựng màn hình rút tiền, khách hàng không được rút tiền tài khoản trong trường hợp nào",
+        "options": [
+            "Tài khoản phong tỏa toàn bộ số dư",
+            "Số dư trên tài khoản thấp hơn số dư tối thiểu",
+            "Khách hàng bị phong tỏa hoạt động",
+            "Cả ba đáp án 1, 2 và 3 đều đúng"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 29,
+        "question": "Khi xây dựng màn hình gửi tiền, khách hàng không gửi được tiền vào tài khoản trong trường hợp nào",
+        "options": [
+            "Tài khoản phong tỏa số dư",
+            "Số dư trên tài khoản thấp hơn số dư tối thiểu",
+            "Khách hàng bị phong tỏa hoạt động",
+            "Cả ba đáp án 1, 2 và 3 đều đúng"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 30,
+        "question": "Phương thức nào đồng bộ dữ liệu theo thời gian thực",
+        "options": [
+            "Deferred, Import/Export",
+            "DBLINK, Deferred",
+            "Golden Gate, DBLINK",
+            "Golden Gate, Deferred"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 31,
+        "question": "Phương thức nào đồng bộ dữ liệu giữa các hệ thống DB khác nhau theo thời gian thực",
+        "options": [
+            "Deferred",
+            "DBLINK",
+            "Import/Export",
+            "Golden Gate"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 32,
+        "question": "Khi cần đẩy dữ liệu full bảng trong thời gian ngắn dùng phương thức nào",
+        "options": [
+            "Deferred",
+            "DBLINK",
+            "Import/Export",
+            "Golden Gate"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 33,
+        "question": "Phương thức nào lấy dữ liệu thay đổi dựa trên sự thay đổi của ứng dụng client:",
+        "options": [
+            "Deferred",
+            "DBLINK",
+            "Import/Export",
+            "Golden Gate"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 34,
+        "question": "Đặc điểm nào sau đây không đúng với phương thức Golden Gate",
+        "options": [
+            "Đồng bộ dữ liệu thời gian thực",
+            "Lấy dữ liệu thay đổi dựa trên sự thay đổi của client",
+            "Áp dụng cho các bảng tạo báo cáo Online",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 35,
+        "question": "Đặc điểm nào sau đây không đúng với phương thức DBLINK",
+        "options": [
+            "Đồng bộ dữ liệu thời gian thực",
+            "Áp dụng đối với những bảng dữ liệu nhỏ",
+            "Không dùng trong trường hợp đẩy full bảng dữ liệu",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 36,
+        "question": "Phương thức đẩy số liệu nào được sử dụng khi chạy xử lý cuối ngày",
+        "options": [
+            "Golden Gate, DBLINK",
+            "DBLINK, Import/Export",
+            "Import/Export, Deferred",
+            "Golden Gate, Deferred"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 37,
+        "question": "Mô tả nào sau đây dùng cho Staging",
+        "options": [
+            "Nơi chứa các nguồn dữ liệu đầu vào hệ thống",
+            "Nơi chứa tạm thời các dữ liệu chưa qua xử lý",
+            "Nơi chứa các dữ liệu đã được làm sạch, chuẩn hoá",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 38,
+        "question": "Mô tả nào sau đây đúng với Data Mart",
+        "options": [
+            "Nơi chứa các nguồn dữ liệu đầu vào hệ thống",
+            "Nơi chứa tạm thời các dữ liệu chưa qua xử lý",
+            "Nơi chứa các dữ liệu đã được làm sạch, chuẩn hoá",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 39,
+        "question": "Dữ liệu dạng thô được hiểu là dạng dữ liệu",
+        "options": [
+            "Dữ liệu gốc chưa qua xử lý",
+            "Trùng lặp dữ liệu",
+            "Thông tin nằm ở nhiều bảng khác nhau",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 40,
+        "question": "Dữ liệu dạng thô thường được dùng cho loại báo cáo nào",
+        "options": [
+            "Báo cáo sao kê chi tiết khách hàng",
+            "Báo cáo phân tích, tổng hợp",
+            "Báo cáo điều hành",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 41,
+        "question": "Chuẩn hoá dữ liệu là quá trình",
+        "options": [
+            "Loại bỏ dữ liệu trùng lặp",
+            "Làm sạch, chuẩn hoá hay chuyển đổi định dạng dữ liệu",
+            "Đảm bảo tính đúng đắn và duy nhất của dữ liệu",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 42,
+        "question": "Dữ liệu chuyên đề là dạng dữ liệu (Data Mart)",
+        "options": [
+            "Được thiết kế chuyên dụng cho một ứng dụng phân tích cụ thể",
+            "Cho phép tạo ra các mô hình dữ liệu",
+            "Được sử dụng trong các báo cáo phân tích",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 43,
+        "question": "Đặc điểm nào không đúng với mô hình dữ liệu chuyên đề (Data Mart)",
+        "options": [
+            "Dữ liệu linh hoạt",
+            "Có khả năng mở rộng",
+            "Không sửa đổi được các tiêu chí định sẵn",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 44,
+        "question": "Dữ liệu chuyên đề (Data Mart) không được dùng cho dạng báo cáo nào",
+        "options": [
+            "Báo cáo sao kê chi tiết khách hàng",
+            "Báo cáo phân tích, tổng hợp",
+            "Báo cáo điều hành",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 45,
+        "question": "Trình tự tổng hợp dữ liệu chuyên đề Data Mart",
+        "options": [
+            "Tập hợp các bảng dữ liệu thô -> Chuẩn hóa dữ liệu -> Tạo dữ liệu chuyên đề",
+            "Chuẩn hóa dữ liệu -> Tập hợp các bảng dữ liệu thô -> Tạo dữ liệu chuyên đề",
+            "Tạo dữ liệu chuyên đề -> Chuẩn hóa dữ liệu -> Tập hợp các bảng dữ liệu thô",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 46,
+        "question": "Phân cấp dữ liệu tổng hợp theo trình tự nào",
+        "options": [
+            "Toàn hệ thống -> CN cấp 1 -> CN cấp 2",
+            "CN cấp 1 -> Toàn hệ thống -> CN cấp 2",
+            "CN cấp 2 -> CN cấp 1 -> Toàn hệ thống",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 47,
+        "question": "Việc phân cấp dữ liệu có tác dụng gì",
+        "options": [
+            "Quản lý dữ liệu chuyên biệt",
+            "Đơn giản hóa quy trình quản lý dữ liệu",
+            "Truy vấn dữ liệu theo mục đích, tiêu chí một cách nhanh chóng",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 48,
+        "question": "Hàm lấy dữ liệu tự động có những đặc điểm nào",
+        "options": [
+            "Công thức sử dụng linh hoạt",
+            "Tùy biến điều kiện đầu vào",
+            "Đơn giản hóa cho người sử dụng",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 49,
+        "question": "Vai trò của hệ thống MIS trong ngân hàng",
+        "options": [
+            "Quản lý khai thác thông tin",
+            "Trợ giúp đưa ra các quyết định cho tầm nhìn và chiến lược của lãnh đạo",
+            "Cung cấp dữ liệu đã được phân tích nhanh chóng và chính xác",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 50,
+        "question": "Báo cáo dạng tĩnh trong MIS có những đặc điểm nào",
+        "options": [
+            "Các công thức, tiêu chí cố định",
+            "Thay đổi tiêu chí phức tạp, mất nhiều thời gian",
+            "Người sử dụng không tự xây dựng được báo cáo",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 51,
+        "question": "Báo cáo dạng động trong MIS có những đặc điểm nào",
+        "options": [
+            "Các công thức, tiêu chí linh hoạt",
+            "Người sử dụng có thể tự tạo các báo cáo của riêng mình",
+            "Thay đổi các tiêu chí của báo cáo đơn giản, nhanh chóng",
+            "Tất cả các đáp án"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 52,
+        "question": "Ngân hàng muốn chuyển tiền qua hệ thống CITAD của ngân hàng nhà nước yêu cầu phải có các thông tin gì",
+        "options": [
+            "Phải được NHNN cấp mã ngân hàng.",
+            "Phải được NHNN mở tài khoản bù trừ liên ngân hàng.",
+            "Cả hai thông tin a, b.",
+            "Không cần thông tin gì cả."
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 53,
+        "question": "Hai Ngân hàng muốn chuyển tiền song phương với nhau yêu cầu phải có các thông tin gì",
+        "options": [
+            "Phải được NHNN mở tài khoản bù trừ liên ngân hàng.",
+            "Mỗi Ngân hàng phải mở tài khoản bù trừ tại ngân hàng đối tác.",
+            "Cả hai thông tin a, b.",
+            "Không cần thông tin gì cả."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 54,
+        "question": "Chức năng, nhiệm vụ của giao dịch viên khi thực hiện giao dịch chuyển tiền đi",
+        "options": [
+            "Nhận chứng từ gốc chuyển tiền từ khách hàng và Kiểm tra tính hợp lệ, hợp pháp của chứng từ gốc. Nhập dữ liệu chứng từ gốc (lập lệnh thanh toán) vào hệ thống",
+            "Phê duyệt lệnh thanh toán chuyển đi",
+            "Đáp án 1 hoặc 2",
+            "Cả đáp án 1 và 2."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 55,
+        "question": "Để hủy được một lệnh chuyển tiền đi yêu cầu",
+        "options": [
+            "Lệnh chưa được phê duyệt",
+            "Lệnh đã duyệt nhưng chuyển đi không thành công.",
+            "Đáp án 1 hoặc 2",
+            "Không thể hủy lệnh chuyển tiền"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 56,
+        "question": "Một lệnh chuyển tiền đã đi thành công. Khách hàng phát hiện ra sai địa chỉ người nhận, khách hàng đến ngân hàng yêu cầu sửa đổi thông tin. Giao dịch viên sẽ làm thế nào",
+        "options": [
+            "Tìm lệnh chuyển tiền lên và sửa đổi thông tin địa chỉ người nhận.",
+            "Lập tra soát yêu cầu ngân hàng trả tiền cho khách hàng với địa chỉ mới.",
+            "Thực hiện hủy lệnh chuyển tiền",
+            "Trả lời khách hàng là không làm được."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 57,
+        "question": "Chức năng của Giao dịch viên đối với lệnh chuyển tiền đi",
+        "options": [
+            "Lập lệnh/Sửa đổi lệnh/Hủy lệnh chuyển tiền đi",
+            "Duyệt lệnh chuyển tiền",
+            "Đáp án 1 hoặc 2.",
+            "Cả đáp án 1 và 2."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 58,
+        "question": "Chức năng của Kiểm soát viên đối với lệnh chuyển tiền đi",
+        "options": [
+            "Lập lệnh/Sửa đổi lệnh/Hủy lệnh chuyển tiền đi",
+            "Duyệt lệnh chuyển tiền",
+            "Đáp án 1 hoặc 2.",
+            "Cả đáp án 1 và 2."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 59,
+        "question": "Giao dịch viên lập một lệnh chuyển tiền đi hoàn thành (kiểm soát chưa phê duyệt đi), phát hiện bị sai thông tin người nhận, giao dịch viên nên xử lý thế nào?",
+        "options": [
+            "Tìm lệnh chuyển tiền lên và sửa đổi thông tin người nhận đúng.",
+            "Lập tra soát yêu cầu ngân hàng trả tiền cho khách hàng với thông tin mới.",
+            "Hủy giao dịch bị sai thông tin",
+            "Không xử lý được."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 60,
+        "question": "Lệnh chuyển tiền đến ngân hàng có thể là?",
+        "options": [
+            "Lệnh chuyển đến vào tài khoản khách hàng",
+            "Lệnh chuyển đến nhận tiền Chứng minh thư.",
+            "Lệnh chuyển tiếp cho ngân hàng khác",
+            "Tất cả các ý trên."
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 61,
+        "question": "Ngân hàng A nhận lệnh thanh toán đến từ hệ thống Citad, sau khi hạch toán đến (khách hàng chưa nhận tiền), nhận được tra soát từ Ngân hàng phát lệnh yêu cầu hoàn trả lại lệnh do chuyển nhầm",
+        "options": [
+            "Ngân hàng A tiến hành hủy lệnh đến và thông báo Ngân hàng phát lệnh hủy lệnh chuyển tiền đi.",
+            "Ngân hàng A tiến hành tất toán lệnh đến và lập lệnh thanh toán đi để hoàn trả lại lệnh thanh toán cho Ngân hàng phát lệnh theo yêu cầu.",
+            "Ngân hàng gửi lệnh gửi tra soát và gửi kèm một lệnh báo nợ bằng số tiền của lệnh thanh toán chuyển nhầm về ngân hàng A.",
+            "Ngân hàng A trả lời không thể làm được."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 62,
+        "question": "Cho bảng dữ liệu quan hệ chuyển tiềntiền:loaichuyentien(machinhanh, loaidien)chuyentiendi(machinhanh, magiaodichdi, ngaygiaodich, loaitien, sotien, kh_chuyen, kh_nhan,  loaidien, trangthai)trong đó :trangthai(create(tạo lệnh),success(thành công), error(lỗi), delete(hủy)).chuyentienden(machinhanh, magiaodichden ,ngaygiaodich, loaitien, sotien, kh_chuyen, kh_nhan, cmt,loaidien,  trangthai).trong đó:trangthai(paid (đã trả tiền),delete(xóa), unpaid(chưa trả tiền)). Xác định quan hệ thực thể của LOAI CHUYEN TIEN và CHUYEN TIEN DI",
+        "options": [
+            "Một - Một",
+            "Một -- Nhiều",
+            "Nhiều -- Một",
+            "Nhiều -- Nhiều"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 63,
+        "question": "Cho bảng dữ liệu quan hệ chuyển tiềntiền:loaichuyentien(machinhanh, loaidien)chuyentiendi(machinhanh, magiaodichdi, ngaygiaodich, loaitien, sotien, kh_chuyen, kh_nhan,  loaidien, trangthai)trong đó :trangthai(create(tạo lệnh),success(thành công), error(lỗi), delete(hủy)).chuyentienden(machinhanh, magiaodichden ,ngaygiaodich, loaitien, sotien, kh_chuyen, kh_nhan, cmt,loaidien,  trangthai).trong đó:trangthai(paid (đã trả tiền),delete(xóa), unpaid(chưa trả tiền)). Xác định quan hệ thực thể của LOAI CHUYEN TIEN và CHUYEN TIEN DI Xác định quan hệ thực thể của LOAICHUYENTIEN và CHUYENTIENDEN",
+        "options": [
+            "Một - Một",
+            "Một -- Nhiều",
+            "Nhiều -- Một",
+            "Nhiều -- Nhiều"
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 64,
+        "question": "Tìm tất cả các khách hàng chuyển tiền đi có số tiền nhỏ hơn 500.000.",
+        "options": [
+            "select kh_chuyen from chuyentiendi where sotien >= 500000;",
+            "select kh_chuyen from chuyentiendi where sotien > 500000;",
+            "select kh_chuyen from chuyentiendi where sotien <= 500000;",
+            "select kh_chuyen from chuyentiendi where sotien < 500000;"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "id": 65,
+        "question": "Tìm tất cả các khách hàng chuyển tiền đi có tên NGUYEN VAN A của chi nhánh Hà Nội có MACHINHANH là 1500:",
+        "options": [
+            "select kh_chuyen from chuyentiendi where machinhanh = 1500 and kh_chuyen = 'nguyen van a';",
+            "select kh_nhan from chuyentiendi where machinhanh = 1500 and kh_chuyen = 'nguyen van a';",
+            "select kh_nhan from chuyentiendi where machinhanh = 1500 and kh_chuyen = 'nguyen van a';",
+            "select kh_chuyen from chuyentiendi where machinhanh = 1500 or kh_chuyen = 'nguyen van a';"
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 66,
+        "question": "Khách hàng muốn thay đổi thông tin người hưởng từ Nguyen Thi B sang Nguyen Thi C của giao dịch chuyển tiền tại chi nhánh Hà nội có MACHINHANH là 1500 có MAGIAODICHDI là XYZ",
+        "options": [
+            "UPDATE CHUYENTIENDI SET KH_NHAN = 'NGUYEN THI C' WHERE MACHINHANH = 1500 AND MAGIAODICHDI = XYZ AND KH_NHAN = 'NGUYEN THI B'.",
+            "UPDATE CHUYENTIENDI SET KH_CHUYEN = 'NGUYEN THI C' WHERE MACHINHANH = 1500 AND MAGIAODICHDI = XYZ AND KH_NHAN = 'NGUYEN THI B' AND TRANGTHAI = 'CREATE'.",
+            "UPDATE CHUYENTIENDI SET KH_NHAN = 'NGUYEN THI C' WHERE MAGIAODICHDI = XYZ AND KH_NHAN = 'NGUYEN THI B'.",
+            "UPDATE CHUYENTIENDEN SET KH_NHAN = 'NGUYEN THI C' WHERE MAGIAODICHDI = XYZ AND KH_NHAN = 'NGUYEN THI B'."
+        ],
+        "correctAnswer": 0
+    },
+    {
+        "id": 67,
+        "question": "Liệt kê danh sách các lệnh chuyển tiền của chi nhánh có MACHINHANH là 1500 mà lệnh đi thành công, kết quả được sắp xếp theo chiều tăng dần theo ngày và số tiền giao dịch. Yêu cầu thông tin: MAGIAODICHDI, NGAYGIAODICH, SOTIEN",
+        "options": [
+            "SELECT MAGIAODICHDI, NGAYGIAODICH, SOTIEN FROM CHUYENTIENDI WHERE MACHINHANH = 1500 ORDER BY NGAYGIAODICH, SOTIEN.",
+            "SELECT MAGIAODICHDI, NGAYGIAODICH, SOTIEN FROM CHUYENTIENDI WHERE MACHINHANH = 1500 AND TRANGTHAI = 'SUCCESS' ORDER BY NGAYGIAODICH, SOTIEN.",
+            "SELECT MAGIAODICHDI, NGAYGIAODICH, SOTIEN FROM CHUYENTIENDI WHERE MACHINHANH = 1500 TRANGTHAI <> 'SUCCESS' ORDER BY NGAYGIAODICH, SOTIEN.",
+            "SELECT MAGIAODICHDI, NGAYGIAODICH, SOTIEN FROM CHUYENTIENDEN WHERE MACHINHANH = 1500 TRANGTHAI <> 'SUCCESS' ORDER BY NGAYGIAODICH, SOTIEN."
+        ],
+        "correctAnswer": 1
+    },
+    {
+        "id": 68,
+        "question": "Hãy cho biết tổng số lệnh đi thành công của mỗi chi nhánh, thông tin được sắp theo chiều tăng dần chi nhánh.",
+        "options": [
+            "SELECT MACHINHANH, COUNT(*) FROM CHUYENTIENDI GROUP BY MACHINHANH ORDER BY MACHINHANH.",
+            "SELECT MACHINHANH, COUNT(*) FROM CHUYENTIENDI WHERE TRANGTHAI <> 'SUCCESS' GROUP BY MACHINHANH ORDER BY MACHINHANH.",
+            "SELECT MACHINHANH, COUNT(*) FROM CHUYENTIENDI WHERE TRANGTHAI = 'SUCCESS' GROUP BY MACHINHANH ORDER BY MACHINHANH.",
+            "SELECT MACHINHANH, COUNT(*) FROM CHUYENTIENDEN WHERE TRANGTHAI <> 'SUCCESS' GROUP BY MACHINHANH ORDER BY MACHINHANH"
+        ],
+        "correctAnswer": 2
+    },
+    {
+        "id": 69,
+        "question": "Khách hàng Nguyen Van A đến ngân hàng có MACHINHANH là 1500 muốn nhận số tiền 500000 với số Chứng minh thư: 123456789. Hãy truy vấn thông tin để chi tiền cho khách hàng",
+        "options": [
+            "SELECT MAGIAODICHDEN ,NGAYGIAODICH, LOAITIEN, SOTIEN, KH_CHUYEN, KH_NHAN FROM CHUYENTIENDEN WHERE MACHINHANH=1500 AND KH_NHAN = 'Nguyen Van A' AND CMT = 123456789.",
+            "SELECT MAGIAODICHDEN ,NGAYGIAODICH, LOAITIEN, SOTIEN, KH_CHUYEN, KH_NHAN FROM CHUYENTIENDEN WHERE MACHINHANH=1500 AND KH_NHAN = 'Nguyen Van A' AND CMT = 123456789 AND SOTIEN = 500000.",
+            "SELECT MAGIAODICHDEN ,NGAYGIAODICH, LOAITIEN, SOTIEN, KH_CHUYEN, KH_NHAN FROM CHUYENTIENDEN WHERE MACHINHANH=1500 AND KH_NHAN = 'Nguyen Van A' AND CMT = 123456789 AND SOTIEN = 500000 AND TRANGTHAI = UNPAID.",
+            "SELECT MAGIAODICHDEN ,NGAYGIAODICH, LOAITIEN, SOTIEN, KH_CHUYEN, KH_NHAN FROM CHUYENTIENDI WHERE MACHINHANH=1500 AND KH_NHAN = 'Nguyen Van A' AND CMT = 123456789 AND SOTIEN = 500000."
+        ],
+        "correctAnswer": 2
+    }
+]
+
+     // ========== BIẾN TOÀN CỤC ==========
+        let questions = [...allQuestions];
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(allQuestions.length).fill(null);
+        let userAnswersChecked = new Array(allQuestions.length).fill(false);
+        let score = 0;
+        
+        // Cài đặt
+        let autoNextEnabled = true;
+        let shuffleQuestionsEnabled = false;
+        let shuffleOptionsEnabled = false;
+        let retryWrongMode = false;
+        
+        // Lưu thứ tự xáo trộn
+        let questionShuffleMaps = new Array(allQuestions.length).fill(null);
+        let displayToOriginalQuestionMap = Array.from({length: allQuestions.length}, (_, i) => i);
+        
+        // Chế độ làm lại câu sai
+        let wrongQuestionsIndices = [];
+        let currentRetryIndex = 0;
+
+        // ========== DOM ELEMENTS ==========
+        const quizContent = document.getElementById('quiz-content');
+        const currentQuestionEl = document.getElementById('current-question');
+        const answeredCountEl = document.getElementById('answered-count');
+        const scoreEl = document.getElementById('score');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressFillEl = document.getElementById('progress-fill');
+        const progressTextEl = document.getElementById('progress-text');
+        
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resultBtn = document.getElementById('result-btn');
+        
+        const autoNextBtn = document.getElementById('auto-next-btn');
+        const shuffleQuestionsBtn = document.getElementById('shuffle-questions-btn');
+        const shuffleOptionsBtn = document.getElementById('shuffle-options-btn');
+        const retryWrongBtn = document.getElementById('retry-wrong-btn');
+        
+        const resultContainer = document.getElementById('result-container');
+        const finalScoreEl = document.getElementById('final-score');
+        const scoreTextEl = document.getElementById('score-text');
+        const statCorrectEl = document.getElementById('stat-correct');
+        const statWrongEl = document.getElementById('stat-wrong');
+        const statSkippedEl = document.getElementById('stat-skipped');
+        const statPercentageEl = document.getElementById('stat-percentage');
+        
+        const restartBtn = document.getElementById('restart-btn');
+        const reviewBtn = document.getElementById('review-btn');
+
+        // ========== HÀM TIỆN ÍCH ==========
+        const shuffleArray = (array) => {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        };
+
+        const updateStats = () => {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const correctCount = userAnswers.reduce((count, answer, index) => {
+                if (answer !== null && answer === allQuestions[index].correctAnswer) {
+                    return count + 1;
+                }
+                return count;
+            }, 0);
+            
+            // Hiển thị khác nhau tùy chế độ
+            if (retryWrongMode) {
+                currentQuestionEl.textContent = `${currentRetryIndex + 1}/${wrongQuestionsIndices.length}`;
+            } else {
+                currentQuestionEl.textContent = `${currentQuestionIndex + 1}/${questions.length}`;
+            }
+            
+            answeredCountEl.textContent = `${answeredCount}/${allQuestions.length}`;
+            scoreEl.textContent = correctCount;
+            
+            const progressPercent = Math.round((answeredCount / allQuestions.length) * 100);
+            progressPercentEl.textContent = `${progressPercent}%`;
+            progressFillEl.style.width = `${progressPercent}%`;
+            progressTextEl.textContent = `${progressPercent}%`;
+        };
+
+        const getWrongQuestions = () => {
+            const wrongIndices = [];
+            
+            userAnswers.forEach((answer, originalIndex) => {
+                if (answer !== null && answer !== allQuestions[originalIndex].correctAnswer) {
+                    const displayIndex = displayToOriginalQuestionMap.indexOf(originalIndex);
+                    if (displayIndex !== -1) {
+                        wrongIndices.push(displayIndex);
+                    }
+                }
+            });
+            
+            return wrongIndices;
+        };
+
+        // ========== HIỂN THỊ CÂU HỎI ==========
+        const displayQuestion = (displayIndex) => {
+            const originalIndex = displayToOriginalQuestionMap[displayIndex];
+            const question = questions[displayIndex];
+            
+            // Tạo bản đồ ánh xạ đáp án
+            let optionsToDisplay = [...question.options];
+            let displayToOriginalOptionMap = {};
+            
+            if (shuffleOptionsEnabled) {
+                if (!questionShuffleMaps[originalIndex]) {
+                    questionShuffleMaps[originalIndex] = shuffleArray([0, 1, 2, 3]);
+                }
+                
+                const shuffled = questionShuffleMaps[originalIndex];
+                optionsToDisplay = shuffled.map(i => question.options[i]);
+                
+                shuffled.forEach((originalIdx, displayIdx) => {
+                    displayToOriginalOptionMap[displayIdx] = originalIdx;
+                });
+            } else {
+                [0, 1, 2, 3].forEach((originalIdx, displayIdx) => {
+                    displayToOriginalOptionMap[displayIdx] = originalIdx;
+                });
+                questionShuffleMaps[originalIndex] = null;
+            }
+            
+            // Tạo HTML cho các đáp án
+            let optionsHTML = '';
+            optionsToDisplay.forEach((option, displayIndex) => {
+                const originalOptionIndex = displayToOriginalOptionMap[displayIndex];
+                const isSelected = userAnswers[originalIndex] === originalOptionIndex;
+                const isCorrect = originalOptionIndex === question.correctAnswer;
+                const isChecked = userAnswersChecked[originalIndex];
+                
+                let optionClass = 'option';
+                if (isSelected) optionClass += ' selected';
+                if (isChecked && isCorrect) optionClass += ' correct';
+                if (isChecked && isSelected && !isCorrect) optionClass += ' incorrect';
+                
+                const optionLabel = String.fromCharCode(65 + displayIndex);
+                
+                optionsHTML += `
+                    <div class="${optionClass}" data-original-index="${originalOptionIndex}">
+                        <div class="option-label">${optionLabel}</div>
+                        <div class="option-text">${option}</div>
+                        <div class="status-icon">
+                            ${isChecked && isCorrect ? '<i class="fas fa-check"></i>' : ''}
+                            ${isChecked && isSelected && !isCorrect ? '<i class="fas fa-times"></i>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Tạo HTML cho toàn bộ câu hỏi
+            const questionHTML = `
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">
+                            <i class="fas fa-question-circle"></i>
+                            Câu hỏi số ${displayIndex + 1}
+                            ${retryWrongMode ? 
+                                `<span class="retry-mode-badge">
+                                    <i class="fas fa-exclamation-circle"></i> Làm lại câu sai (${currentRetryIndex + 1}/${wrongQuestionsIndices.length})
+                                </span>` : 
+                                ''}
+                        </div>
+                        <div style="color: #6c757d; font-size: 0.9rem;">
+                            Chọn một đáp án đúng
+                        </div>
+                    </div>
+                    
+                    <div class="question-text">
+                        ${question.question}
+                    </div>
+                    
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    
+                    ${userAnswersChecked[originalIndex] ? `
+                        <div class="feedback">
+                            <h4><i class="fas fa-lightbulb"></i> Giải thích</h4>
+                            <p>${question.explanation || 'Không có giải thích chi tiết.'}</p>
+                            <div style="margin-top: 10px; padding: 10px; background: ${userAnswers[originalIndex] === question.correctAnswer ? '#d4edda' : '#f8d7da'}; border-radius: 5px;">
+                                <i class="fas ${userAnswers[originalIndex] === question.correctAnswer ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                                ${userAnswers[originalIndex] === question.correctAnswer ? 
+                                    '<strong>Chính xác!</strong> Bạn đã trả lời đúng.' : 
+                                    `<strong>Chưa chính xác.</strong> Đáp án đúng là: ${String.fromCharCode(65 + question.correctAnswer)}`}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            quizContent.innerHTML = questionHTML;
+            
+            // Thêm sự kiện click cho các đáp án
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', () => {
+                    if (!userAnswersChecked[originalIndex]) {
+                        const originalOptionIndex = parseInt(option.dataset.originalIndex);
+                        handleAnswer(originalIndex, originalOptionIndex);
+                    }
+                });
+            });
+            
+            // Cập nhật trạng thái nút điều hướng
+            if (retryWrongMode) {
+                prevBtn.disabled = currentRetryIndex === 0;
+                nextBtn.disabled = currentRetryIndex === wrongQuestionsIndices.length - 1;
+            } else {
+                prevBtn.disabled = displayIndex === 0;
+                nextBtn.disabled = displayIndex === questions.length - 1;
+            }
+            
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            resultBtn.style.display = answeredCount === allQuestions.length ? 'flex' : 'none';
+            
+            updateStats();
+        };
+
+        // ========== XỬ LÝ TRẢ LỜI ==========
+        const handleAnswer = (originalQuestionIndex, answerIndex) => {
+            userAnswers[originalQuestionIndex] = answerIndex;
+            userAnswersChecked[originalQuestionIndex] = true;
+            
+            const isCorrect = answerIndex === allQuestions[originalQuestionIndex].correctAnswer;
+            
+            // Trong chế độ làm lại câu sai
+            if (retryWrongMode) {
+                if (isCorrect) {
+                    // Nếu trả lời đúng trong chế độ làm lại
+                    const displayIndex = displayToOriginalQuestionMap.indexOf(originalQuestionIndex);
+                    const wrongIndex = wrongQuestionsIndices.indexOf(displayIndex);
+                    
+                    if (wrongIndex !== -1) {
+                        wrongQuestionsIndices.splice(wrongIndex, 1);
+                        
+                        // Nếu đã hết câu sai
+                        if (wrongQuestionsIndices.length === 0) {
+                            alert('🎉 Chúc mừng! Bạn đã làm lại tất cả các câu sai thành công!');
+                            toggleRetryWrongMode();
+                            return;
+                        }
+                        
+                        // Điều chỉnh currentRetryIndex
+                        if (currentRetryIndex >= wrongQuestionsIndices.length) {
+                            currentRetryIndex = 0;
+                        }
+                    }
+                }
+                
+                // Cập nhật điểm số ngay lập tức
+                score = userAnswers.reduce((count, answer, index) => {
+                    if (answer !== null && answer === allQuestions[index].correctAnswer) {
+                        return count + 1;
+                    }
+                    return count;
+                }, 0);
+            }
+            
+            const displayIndex = displayToOriginalQuestionMap.indexOf(originalQuestionIndex);
+            displayQuestion(displayIndex);
+            
+            // Tự động chuyển câu
+            if (autoNextEnabled) {
+                setTimeout(() => {
+                    if (retryWrongMode && wrongQuestionsIndices.length > 0) {
+                        currentRetryIndex++;
+                        if (currentRetryIndex < wrongQuestionsIndices.length) {
+                            currentQuestionIndex = wrongQuestionsIndices[currentRetryIndex];
+                            displayQuestion(currentQuestionIndex);
+                        } else {
+                            currentRetryIndex = 0;
+                            currentQuestionIndex = wrongQuestionsIndices[0];
+                            displayQuestion(currentQuestionIndex);
+                        }
+                    } else if (!retryWrongMode && currentQuestionIndex < questions.length - 1) {
+                        currentQuestionIndex++;
+                        displayQuestion(currentQuestionIndex);
+                    }
+                }, 1500);
+            }
+        };
+
+        // ========== ĐIỀU KHIỂN ==========
+        const goToPrevQuestion = () => {
+            if (retryWrongMode) {
+                if (currentRetryIndex > 0) {
+                    currentRetryIndex--;
+                    currentQuestionIndex = wrongQuestionsIndices[currentRetryIndex];
+                    displayQuestion(currentQuestionIndex);
+                }
+            } else {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    displayQuestion(currentQuestionIndex);
+                }
+            }
+        };
+
+        const goToNextQuestion = () => {
+            if (retryWrongMode) {
+                if (currentRetryIndex < wrongQuestionsIndices.length - 1) {
+                    currentRetryIndex++;
+                    currentQuestionIndex = wrongQuestionsIndices[currentRetryIndex];
+                    displayQuestion(currentQuestionIndex);
+                }
+            } else {
+                if (currentQuestionIndex < questions.length - 1) {
+                    currentQuestionIndex++;
+                    displayQuestion(currentQuestionIndex);
+                }
+            }
+        };
+
+        const showResults = () => {
+            let correct = 0;
+            let wrong = 0;
+            let skipped = 0;
+            
+            userAnswers.forEach((answer, originalIndex) => {
+                if (answer === null) {
+                    skipped++;
+                } else if (answer === allQuestions[originalIndex].correctAnswer) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+            
+            const percentage = Math.round((correct / allQuestions.length) * 100);
+            
+            finalScoreEl.textContent = `${correct}/${allQuestions.length}`;
+            statCorrectEl.textContent = correct;
+            statWrongEl.textContent = wrong;
+            statSkippedEl.textContent = skipped;
+            statPercentageEl.textContent = `${percentage}%`;
+            
+            let evaluation = '';
+            if (percentage >= 90) {
+                evaluation = '🎉 Xuất sắc! Bạn thực sự am hiểu Triết học Mác-Lênin!';
+            } else if (percentage >= 70) {
+                evaluation = '👍 Rất tốt! Kiến thức của bạn khá vững vàng.';
+            } else if (percentage >= 50) {
+                evaluation = '✅ Khá ổn! Bạn nên ôn tập thêm một chút.';
+            } else if (percentage >= 30) {
+                evaluation = '📚 Cần cố gắng! Hãy dành thời gian ôn tập nhiều hơn.';
+            } else {
+                evaluation = '💪 Đừng nản! Hãy bắt đầu ôn tập lại từ đầu.';
+            }
+            
+            scoreTextEl.textContent = evaluation;
+            
+            document.querySelector('.question-container')?.remove();
+            resultContainer.classList.add('show');
+        };
+
+        const restartQuiz = () => {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(allQuestions.length).fill(null);
+            userAnswersChecked = new Array(allQuestions.length).fill(false);
+            score = 0;
+            
+            questionShuffleMaps = new Array(allQuestions.length).fill(null);
+            displayToOriginalQuestionMap = Array.from({length: allQuestions.length}, (_, i) => i);
+            
+            // Reset chế độ làm lại
+            retryWrongMode = false;
+            wrongQuestionsIndices = [];
+            currentRetryIndex = 0;
+            
+            // Reset cài đặt
+            shuffleOptionsEnabled = false;
+            shuffleOptionsBtn.classList.remove('active');
+            shuffleOptionsBtn.innerHTML = '<i class="fas fa-list-ol"></i><span>Đảo đáp án</span>';
+            
+            shuffleQuestionsEnabled = false;
+            shuffleQuestionsBtn.classList.remove('active');
+            shuffleQuestionsBtn.innerHTML = '<i class="fas fa-random"></i><span>Đảo câu hỏi</span>';
+            
+            autoNextEnabled = true;
+            autoNextBtn.classList.add('active');
+            autoNextBtn.innerHTML = '<i class="fas fa-bolt"></i><span>Tự chuyển câu (BẬT)</span>';
+            
+            // Reset nút làm lại
+            retryWrongBtn.innerHTML = '<i class="fas fa-redo-alt"></i><span>Làm lại câu sai</span>';
+            retryWrongBtn.classList.remove('active');
+            retryWrongBtn.style.background = '#dc3545';
+            
+            resultContainer.classList.remove('show');
+            resultBtn.style.display = 'none';
+            
+            questions = [...allQuestions];
+            
+            displayQuestion(currentQuestionIndex);
+        };
+
+        const reviewAnswers = () => {
+            let reviewHTML = '<div class="question-container">';
+            reviewHTML += '<h2 style="margin-bottom: 30px;"><i class="fas fa-list-ol"></i> Chi Tiết Bài Làm</h2>';
+            
+            displayToOriginalQuestionMap.forEach((originalIndex, displayIndex) => {
+                const q = allQuestions[originalIndex];
+                const userAnswer = userAnswers[originalIndex];
+                const isCorrect = userAnswer === q.correctAnswer;
+                const hasAnswer = userAnswer !== null;
+                
+                reviewHTML += `
+                    <div style="margin-bottom: 25px; padding: 20px; border: 2px solid ${isCorrect ? '#28a745' : '#dc3545'}; border-radius: 10px; background: ${isCorrect ? '#d4edda20' : '#f8d7da20'}">
+                        <div style="font-weight: bold; margin-bottom: 10px; color: #2c3e50;">
+                            Câu ${displayIndex + 1}: ${q.question}
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <strong>Đáp án của bạn:</strong> ${hasAnswer ? String.fromCharCode(65 + userAnswer) : 'Chưa trả lời'}
+                            ${hasAnswer ? ` <span style="color: ${isCorrect ? '#28a745' : '#dc3545'}">(${isCorrect ? 'Đúng' : 'Sai'})</span>` : ''}
+                        </div>
+                        <div style="margin-bottom: 8px;">
+                            <strong>Đáp án đúng:</strong> ${String.fromCharCode(65 + q.correctAnswer)}
+                        </div>
+                        <div style="margin-top: 15px; padding: 15px; background: #fff3cd; border-radius: 5px;">
+                            <strong><i class="fas fa-info-circle"></i> Giải thích:</strong> ${q.explanation || 'Không có giải thích chi tiết.'}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            reviewHTML += '</div>';
+            quizContent.innerHTML = reviewHTML;
+            resultContainer.classList.remove('show');
+            
+            const backBtn = document.createElement('button');
+            backBtn.className = 'btn';
+            backBtn.style.cssText = 'background: #6c757d; color: white; margin: 20px auto; display: block;';
+            backBtn.innerHTML = '<i class="fas fa-arrow-left"></i> Quay lại kết quả';
+            backBtn.onclick = showResults;
+            quizContent.appendChild(backBtn);
+        };
+
+        // ========== TOGGLE SETTINGS ==========
+        const toggleAutoNext = () => {
+            autoNextEnabled = !autoNextEnabled;
+            autoNextBtn.classList.toggle('active', autoNextEnabled);
+            autoNextBtn.innerHTML = autoNextEnabled ? 
+                '<i class="fas fa-bolt"></i><span>Tự chuyển câu (BẬT)</span>' : 
+                '<i class="fas fa-bolt"></i><span>Tự chuyển câu (TẮT)</span>';
+        };
+
+        const toggleShuffleQuestions = () => {
+            shuffleQuestionsEnabled = !shuffleQuestionsEnabled;
+            shuffleQuestionsBtn.classList.toggle('active', shuffleQuestionsEnabled);
+            
+            if (shuffleQuestionsEnabled) {
+                const shuffledIndices = shuffleArray([...Array(allQuestions.length).keys()]);
+                displayToOriginalQuestionMap = shuffledIndices;
+                questions = shuffledIndices.map(i => allQuestions[i]);
+                
+                shuffleQuestionsBtn.innerHTML = '<i class="fas fa-random"></i><span>Đảo câu hỏi (BẬT)</span>';
+            } else {
+                displayToOriginalQuestionMap = Array.from({length: allQuestions.length}, (_, i) => i);
+                questions = [...allQuestions];
+                
+                shuffleQuestionsBtn.innerHTML = '<i class="fas fa-random"></i><span>Đảo câu hỏi (TẮT)</span>';
+            }
+            
+            currentQuestionIndex = 0;
+            displayQuestion(currentQuestionIndex);
+        };
+
+        const toggleShuffleOptions = () => {
+            shuffleOptionsEnabled = !shuffleOptionsEnabled;
+            shuffleOptionsBtn.classList.toggle('active', shuffleOptionsEnabled);
+            shuffleOptionsBtn.innerHTML = shuffleOptionsEnabled ? 
+                '<i class="fas fa-list-ol"></i><span>Đảo đáp án (BẬT)</span>' : 
+                '<i class="fas fa-list-ol"></i><span>Đảo đáp án (TẮT)</span>';
+            
+            if (shuffleOptionsEnabled) {
+                allQuestions.forEach((_, index) => {
+                    if (!questionShuffleMaps[index]) {
+                        questionShuffleMaps[index] = shuffleArray([0, 1, 2, 3]);
+                    }
+                });
+            } else {
+                questionShuffleMaps.fill(null);
+            }
+            
+            displayQuestion(currentQuestionIndex);
+        };
+
+        const toggleRetryWrongMode = () => {
+            const wrongQuestions = getWrongQuestions();
+            
+            if (!retryWrongMode) {
+                // Bật chế độ làm lại
+                if (wrongQuestions.length === 0) {
+                    alert('Bạn không có câu nào trả lời sai để làm lại!');
+                    return;
+                }
+                
+                retryWrongMode = true;
+                wrongQuestionsIndices = [...wrongQuestions];
+                currentRetryIndex = 0;
+                
+                // XÓA HOÀN TOÀN ĐÁP ÁN CŨ CỦA CÁC CÂU SAI
+                wrongQuestionsIndices.forEach(displayIndex => {
+                    const originalIndex = displayToOriginalQuestionMap[displayIndex];
+                    // Xóa đáp án đã chọn
+                    userAnswers[originalIndex] = null;
+                    // Đánh dấu là chưa kiểm tra
+                    userAnswersChecked[originalIndex] = false;
+                });
+                
+                // Cập nhật lại điểm số sau khi xóa đáp án cũ
+                score = userAnswers.reduce((count, answer, index) => {
+                    if (answer !== null && answer === allQuestions[index].correctAnswer) {
+                        return count + 1;
+                    }
+                    return count;
+                }, 0);
+                
+                // Đổi giao diện nút
+                retryWrongBtn.innerHTML = '<i class="fas fa-times"></i><span>Thoát chế độ làm lại</span>';
+                retryWrongBtn.classList.add('active');
+                retryWrongBtn.style.background = '#6c757d';
+                
+                // Đi đến câu sai đầu tiên
+                currentQuestionIndex = wrongQuestionsIndices[0];
+                displayQuestion(currentQuestionIndex);
+                
+                // Thông báo
+                alert(`🎯 Bật chế độ làm lại câu sai\n\nBạn có ${wrongQuestions.length} câu sai cần ôn tập.\nĐáp án cũ đã được xóa để bạn có thể làm lại từ đầu.`);
+                
+                // Cập nhật lại thống kê
+                updateStats();
+                
+            } else {
+                // Tắt chế độ làm lại
+                retryWrongMode = false;
+                wrongQuestionsIndices = [];
+                currentRetryIndex = 0;
+                
+                // Khôi phục giao diện nút
+                retryWrongBtn.innerHTML = '<i class="fas fa-redo-alt"></i><span>Làm lại câu sai</span>';
+                retryWrongBtn.classList.remove('active');
+                retryWrongBtn.style.background = '#dc3545';
+                
+                // Quay về câu đầu tiên
+                currentQuestionIndex = 0;
+                displayQuestion(currentQuestionIndex);
+                
+                alert('Đã thoát chế độ làm lại câu sai.');
+            }
+        };
+
+        // ========== KHỞI TẠO ==========
+        const init = () => {
+            displayQuestion(currentQuestionIndex);
+            
+            // Thêm sự kiện cho các nút
+            prevBtn.addEventListener('click', goToPrevQuestion);
+            nextBtn.addEventListener('click', goToNextQuestion);
+            resultBtn.addEventListener('click', showResults);
+            
+            autoNextBtn.addEventListener('click', toggleAutoNext);
+            shuffleQuestionsBtn.addEventListener('click', toggleShuffleQuestions);
+            shuffleOptionsBtn.addEventListener('click', toggleShuffleOptions);
+            retryWrongBtn.addEventListener('click', toggleRetryWrongMode);
+            
+            restartBtn.addEventListener('click', restartQuiz);
+            reviewBtn.addEventListener('click', reviewAnswers);
+            
+            // Thêm phím tắt
+            document.addEventListener('keydown', (e) => {
+                switch(e.key) {
+                    case 'ArrowLeft':
+                        if (!prevBtn.disabled) goToPrevQuestion();
+                        break;
+                    case 'ArrowRight':
+                    case ' ':
+                        if (!nextBtn.disabled) goToNextQuestion();
+                        break;
+                    case '1':
+                    case '2':
+                    case '3':
+                    case '4':
+                        const options = document.querySelectorAll('.option');
+                        const optionIndex = parseInt(e.key) - 1;
+                        if (optionIndex >= 0 && optionIndex < options.length) {
+                            if (options[optionIndex]) {
+                                options[optionIndex].click();
+                            }
+                        }
+                        break;
+                }
+            });
+        };
+
+        init();    
+       
+    </script>
+</body>
+</html>
